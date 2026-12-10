@@ -33,3 +33,5 @@ go.work.sum
 # .vscode/
 
 .DS_Store
+
+/practices/practice-5/tasks.json

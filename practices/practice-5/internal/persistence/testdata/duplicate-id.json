@@ -1,0 +1,17 @@
+{
+	"next_id": 3,
+	"tasks": [
+		{
+			"id": 1,
+			"title": "A",
+			"status": "new",
+			"priority": 1
+		},
+		{
+			"id": 1,
+			"title": "B",
+			"status": "done",
+			"priority": 2
+		}
+	]
+}
