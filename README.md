@@ -7,3 +7,4 @@
 ### [Practice 3](./practices/practice-3)
 ### [Practice 4](./practices/practice-4)
 ### [Practice 5](./practices/practice-5)
+### [Practice 6](./practices/practice-6)
