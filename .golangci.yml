@@ -300,7 +300,6 @@ formatters:
             sections:
                 - standard # Go standard library.
                 - default # Everything not matched by another section: all external dependencies, any host.
-                - prefix(github.com/dz-market) # Other repos of the org.
                 - localmodule # Package of the module declared in this repo's go.mod.
                 - blank # `_` imports
 
