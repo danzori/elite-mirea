@@ -1,9 +1,87 @@
 # MIREA Elite Training - Backend development in Go
 
-- [Practice 1](./practices/practice-1)
-- [Practice 2](./practices/practice-2)
-- [Practice 3](./practices/practice-3)
-- [Practice 4](./practices/practice-4)
-- [Practice 5](./practices/practice-5)
-- [Practice 6](./practices/practice-6)
-- [Practice 7](./practices/practice-7)
+## Practices
+
+- Practice 1
+    - [Experiments](./cmd/experiments)
+    - [Card](./cmd/card)
+    - [Time Converter](./cmd/time-converter)
+    - [Average](./cmd/average)
+- [Practice 2](./cmd/task-summary)
+- [Practice 3](./cmd/task-model)
+- [Practice 4](./cmd/task-cli)
+- [Practice 5](./cmd/task-cli-json)
+- [Practice 6](./sql)
+- [Practice 7](./cmd/task-db)
+
+## Run
+
+### Practice 1
+
+```sh
+go run ./cmd/experiments
+go run ./cmd/card
+go run ./cmd/time-converter
+go run ./cmd/average
+```
+
+### Practice 2
+
+```sh
+go run ./cmd/task-summary
+```
+
+### Practice 3
+
+```sh
+go run ./cmd/task-model
+```
+
+### Practice 4
+
+```sh
+go run ./cmd/task-cli
+```
+
+### Practice 5
+
+```sh
+go run ./cmd/task-cli-json
+```
+
+With a custom data file:
+
+```sh
+TASKS_FILE=my-tasks.json go run ./cmd/task-cli-json
+```
+
+### Practice 6
+
+To start PostgreSQL, see [PostgreSQL Setup](#postgresql-setup).
+
+```sh
+docker compose exec postgres psql -U postgres -d tasks_lab
+```
+
+### Practice 7
+
+To start PostgreSQL, see [PostgreSQL Setup](#postgresql-setup).
+
+Apply migrations on the first run:
+
+```sh
+docker compose exec postgres psql -U postgres -d tasks_lab \
+  -f /work/sql/01_schema.sql \
+  -f /work/sql/02_seed.sql
+```
+
+```sh
+TASKS_DSN='host=127.0.0.1 port=55432 user=postgres password=password dbname=tasks_lab sslmode=disable' \
+go run ./cmd/task-db projects
+```
+
+## PostgreSQL Setup
+
+```sh
+docker compose up --wait
+```

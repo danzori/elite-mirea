@@ -1,4 +1,4 @@
-module github.com/danzori/elite-mirea/practices/practice-7
+module github.com/danzori/elite-mirea
 
 go 1.27.5
 

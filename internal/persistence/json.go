@@ -8,7 +8,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/danzori/practices/practice-5/internal/tasks"
+	"github.com/danzori/elite-mirea/internal/tasks"
 )
 
 func Load(path string) (tasks.State, error) {

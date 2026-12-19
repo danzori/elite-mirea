@@ -4,7 +4,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/danzori/practices/practice-5/internal/tasks"
+	"github.com/danzori/elite-mirea/internal/tasks"
 )
 
 func TestMemoryStoreCRUD(t *testing.T) {
