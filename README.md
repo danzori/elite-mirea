@@ -15,6 +15,7 @@
 - [Practice 7](./cmd/task-db)
 - [Practice 8](./cmd/task-http)
 - [Practice 9](./cmd/task-gin)
+- [Practice 10](./cmd/task-api)
 
 ## Run
 
@@ -113,6 +114,45 @@ curl -i -X POST -H 'Content-Type: application/json' \
   http://127.0.0.1:8080/api/v1/tasks
 curl -i http://127.0.0.1:8080/api/v1/tasks
 curl -i http://127.0.0.1:8080/api/v1/tasks/1
+```
+
+### Practice 10
+
+To start PostgreSQL, see [PostgreSQL Setup](#postgresql-setup).
+
+Apply migrations on the first run:
+
+```sh
+docker compose exec postgres psql -U postgres -d tasks_lab \
+  -f /work/sql/01_schema.sql \
+  -f /work/sql/02_seed.sql
+```
+
+```sh
+TASKS_DSN='host=127.0.0.1 port=55432 user=postgres password=password dbname=tasks_lab sslmode=disable' \
+go run ./cmd/task-api
+```
+
+Example requests:
+
+```sh
+curl -i http://127.0.0.1:8080/health
+curl -i http://127.0.0.1:8080/api/v1/projects
+
+curl -i -X POST -H 'Content-Type: application/json' \
+  -d '{"project_id":1,"title":"Test","priority":2}' \
+  http://127.0.0.1:8080/api/v1/tasks
+
+curl -i 'http://127.0.0.1:8080/api/v1/tasks?project_id=1&status=new'
+curl -i http://127.0.0.1:8080/api/v1/tasks/5
+
+curl -i -X PUT -H 'Content-Type: application/json' \
+  -d '{"title":"Test","status":"done","priority":2}' \
+  http://127.0.0.1:8080/api/v1/tasks/5
+
+curl -i http://127.0.0.1:8080/api/v1/tasks/5
+curl -i -X DELETE http://127.0.0.1:8080/api/v1/tasks/5
+curl -i http://127.0.0.1:8080/api/v1/tasks/5
 ```
 
 ## PostgreSQL Setup
