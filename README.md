@@ -17,6 +17,10 @@
 - [Practice 9](./cmd/task-gin)
 - [Practice 10](./cmd/task-api/practice-10)
 - [Practice 11](./cmd/task-api/practice-11)
+- Practice 12
+    - [Early](./cmd/early)
+    - [Early Fix](./cmd/early-fix) - Waits for the worker to finish.
+    - [Wait](./cmd/wait)
 
 ## Run
 
@@ -163,6 +167,15 @@ curl -i -X PUT -H 'Content-Type: application/json' \
 curl -i http://127.0.0.1:8080/api/v1/tasks/5
 curl -i -X DELETE http://127.0.0.1:8080/api/v1/tasks/5
 curl -i http://127.0.0.1:8080/api/v1/tasks/5
+```
+
+### Practice 12
+
+```sh
+go run ./cmd/early
+go run ./cmd/early-fix
+go run ./cmd/wait
+go test -race -timeout 10s ./internal/summary
 ```
 
 ## PostgreSQL Setup
