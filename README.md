@@ -13,6 +13,7 @@
 - [Practice 5](./cmd/task-cli-json)
 - [Practice 6](./sql)
 - [Practice 7](./cmd/task-db)
+- [Practice 8](./cmd/task-http)
 
 ## Run
 
@@ -78,6 +79,22 @@ docker compose exec postgres psql -U postgres -d tasks_lab \
 ```sh
 TASKS_DSN='host=127.0.0.1 port=55432 user=postgres password=password dbname=tasks_lab sslmode=disable' \
 go run ./cmd/task-db projects
+```
+
+### Practice 8
+
+```sh
+go run ./cmd/task-http
+```
+
+Example requests:
+
+```sh
+curl -i http://127.0.0.1:8080/health
+curl -i http://127.0.0.1:8080/tasks
+curl -i -X POST -H 'Content-Type: application/json' \
+  -d '{"title":"Test","priority":2}' \
+  http://127.0.0.1:8080/tasks
 ```
 
 ## PostgreSQL Setup
