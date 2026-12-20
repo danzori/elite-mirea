@@ -15,7 +15,8 @@
 - [Practice 7](./cmd/task-db)
 - [Practice 8](./cmd/task-http)
 - [Practice 9](./cmd/task-gin)
-- [Practice 10](./cmd/task-api)
+- [Practice 10](./cmd/task-api/practice-10)
+- [Practice 11](./cmd/task-api/practice-11)
 
 ## Run
 
@@ -116,7 +117,7 @@ curl -i http://127.0.0.1:8080/api/v1/tasks
 curl -i http://127.0.0.1:8080/api/v1/tasks/1
 ```
 
-### Practice 10
+### Practice 10-11
 
 To start PostgreSQL, see [PostgreSQL Setup](#postgresql-setup).
 
@@ -128,9 +129,18 @@ docker compose exec postgres psql -U postgres -d tasks_lab \
   -f /work/sql/02_seed.sql
 ```
 
+**Practice 10**
+
 ```sh
 TASKS_DSN='host=127.0.0.1 port=55432 user=postgres password=password dbname=tasks_lab sslmode=disable' \
-go run ./cmd/task-api
+go run ./cmd/task-api/practice-10
+```
+
+**Practice 11**
+
+```sh
+TASKS_DSN='host=127.0.0.1 port=55432 user=postgres password=password dbname=tasks_lab sslmode=disable' \
+go run ./cmd/task-api/practice-11
 ```
 
 Example requests:
