@@ -14,6 +14,7 @@
 - [Practice 6](./sql)
 - [Practice 7](./cmd/task-db)
 - [Practice 8](./cmd/task-http)
+- [Practice 9](./cmd/task-gin)
 
 ## Run
 
@@ -95,6 +96,23 @@ curl -i http://127.0.0.1:8080/tasks
 curl -i -X POST -H 'Content-Type: application/json' \
   -d '{"title":"Test","priority":2}' \
   http://127.0.0.1:8080/tasks
+```
+
+### Practice 9
+
+```sh
+go run ./cmd/task-gin
+```
+
+Example requests:
+
+```sh
+curl -i http://127.0.0.1:8080/health
+curl -i -X POST -H 'Content-Type: application/json' \
+  -d '{"title":"Test","priority":2}' \
+  http://127.0.0.1:8080/api/v1/tasks
+curl -i http://127.0.0.1:8080/api/v1/tasks
+curl -i http://127.0.0.1:8080/api/v1/tasks/1
 ```
 
 ## PostgreSQL Setup
